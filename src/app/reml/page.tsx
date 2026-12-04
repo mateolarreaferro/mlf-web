@@ -4,8 +4,8 @@ import { getProjects } from "@/lib/projects";
 import { CHAPTERS, STILLS } from "@/lib/reml/slides";
 
 export const metadata: Metadata = {
-  title: "REML presentation",
-  description: "Mateo Larrea, MIT Media Lab, Responsive Environments.",
+  title: "MIT Responsive Environments meet and greet",
+  description: "Mateo Larrea, MIT Responsive Environments meet and greet.",
   robots: { index: false, follow: false },
 };
 

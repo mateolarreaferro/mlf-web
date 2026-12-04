@@ -15,7 +15,7 @@
 
 export const TITLE = {
   name: "Mateo Larrea",
-  line: "MIT Media Lab, Responsive Environments",
+  line: "MIT Responsive Environments meet and greet", // his words, 2026-12-04; was "MIT Media Lab, Responsive Environments"
 };
 
 /** A record written for the talk, not taken from a project file. */
