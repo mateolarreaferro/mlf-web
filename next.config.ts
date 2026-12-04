@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
     /theo, /headwave, /sticky-notes and /eyelab are hosted projects, copied into public/ by
     `npm run sync:demos` with their asset URLs already rooted at /<slug>/.
   */
+  // The REML talk was built at /reml-presentation and moved to /reml on
+  // 2026-12-04; the old address still lands on it.
+  async redirects() {
+    return [{ source: "/reml-presentation", destination: "/reml", permanent: false }];
+  },
   async rewrites() {
     return [
       { source: "/agents", destination: "/agents/index.html" },

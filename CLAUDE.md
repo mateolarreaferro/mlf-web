@@ -750,6 +750,37 @@ assertions that every layer is load-bearing, ported from the research
 runner); run it after touching `src/lib/lovesims/`. Without `--mock` it runs
 a live date on the key in `.env.local` and prints the model spend.
 
+## /reml (the REML talk)
+
+Mateo's talk for the Responsive Environments group at the MIT Media Lab
+(2026-12-03). **It is not a slide deck.** Two slide versions were built that
+day (one slide per topic of his timeline, then title / story / three themes)
+and he dropped both for the shape of attractor.world/elor: "see everything
+and go into specific parts". It has three levels. **The high level view is
+only the four time periods** (Berklee, Prisms VR, Stanford, Attractor
+Labs, each with its years and a line on what it was about; he asked for
+exactly this after passes that grouped by research theme and that listed
+every project on the first screen). Selecting a period opens its own screen
+with its projects as a grid of record sleeves, all in view (the covers of
+Satie's browser, flat: he asked for them in place of a list of rows, and for
+a grid in place of the sideways-drifting shelf that came first), each the
+project's picture with a record at its right edge that slides out on hover;
+the sleeve size is computed in CSS to fit the screen both ways (`--s` in
+`Period`). `STILLS` (`public/reml/`) gives a cover to
+the two pieces whose card is the running piece. A sleeve opens that project
+full screen; Esc goes up one level. **The whole
+talk is `src/lib/reml/slides.ts`** (`CHAPTERS`; a record is a project slug,
+or a record of the talk's own with a title and subtitle, which is what
+several of Berklee's are until Mateo sends their content; with `project:` it opens that project without its year, which is how pieces from other years are told as Berklee work; `youtube`, `embed` (a Drive, Vimeo or SoundCloud player URL) or `video` (a file in `public/reml/`) is what it plays when opened). It was built at /reml-presentation and moved to /reml on 2026-12-04; `next.config.ts` redirects the old address. `src/components/reml/Talk.tsx` is the screen: an opened project is the
+site's own `ProjectPanel` and `ProjectMedia`, so clips play and the pieces
+run; where you are lives in the URL hash (`#3` a period, `#3.2` its
+second project); digits open what is numbered on screen, left and right step
+to the neighbour at the same level, Esc goes up, `f` is full screen (space and
+the keys of a focused slider are left to the piece). The thin rule
+over each column and the hairline under each row are elor's and are wanted
+here, though the rest of the site has none. No portfolio header
+(`SiteChrome`); it follows the mood like every page.
+
 ## The agent
 
 `src/app/api/chat/route.ts` streams via AI SDK (Claude, with the system
