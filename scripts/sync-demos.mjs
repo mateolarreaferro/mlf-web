@@ -175,11 +175,21 @@ function lydia() {
     execFileSync("npm", ["ci"], { cwd: repo, stdio: "inherit" });
   }
   execFileSync("npx", ["tsc", "--noEmit"], { cwd: repo, stdio: "inherit" });
-  execFileSync("npx", ["vite", "build", "--base=/lydia/", "--outDir=dist-site"], { cwd: repo, stdio: "inherit" });
+  // VITE_EXTENSION_URL puts the "download the extension" link on the page.
+  execFileSync("npx", ["vite", "build", "--base=/lydia/", "--outDir=dist-site"], {
+    cwd: repo,
+    stdio: "inherit",
+    env: { ...process.env, VITE_EXTENSION_URL: "/lydia/lydia-extension.zip" },
+  });
 
   const site = path.join(root, "public", "lydia");
   rmSync(site, { recursive: true, force: true });
   cpSync(path.join(repo, "dist-site"), site, { recursive: true, filter: junk });
+  // The browser extension (extensions/lydia, owned by this repo) is served zipped beside the page.
+  execFileSync("zip", ["-r", "-q", path.join(site, "lydia-extension.zip"), ".", "-x", ".DS_Store"], {
+    cwd: path.join(root, "extensions", "lydia"),
+    stdio: "inherit",
+  });
   console.log("sync-demos: public/lydia now matches hosted/Lydia");
 }
 

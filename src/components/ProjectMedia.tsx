@@ -30,6 +30,8 @@ export function mediaRatio(items: MediaItem[]): number {
   const item = items[0];
   if (item?.width && item.height) return item.width / item.height;
   if (item?.type === "sketch" && item.src === "gallery") return GALLERY_RATIO;
+  // A page of this site shown in the card (a hosted project, playable in place) gets the square.
+  if (item?.type === "embed" && item.src.startsWith("/")) return 1;
   return item && item.type !== "sketch" && item.type !== "image" ? 16 / 9 : 1;
 }
 

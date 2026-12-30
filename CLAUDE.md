@@ -539,7 +539,15 @@ generator, a Vite app that runs entirely in the browser with Csound 7 as WebAsse
 route, no budget, no `unlock.js`, no key. Its source is not a GitHub repository yet: `hosted/Lydia`
 is a link to the project folder on Mateo's Mac (`~/Desktop/experiment`), so the sync only works
 there until the project gets a repository to clone. Its Csound chunk is about 4.9 MB (3.5 MB
-gzipped) and loads only on /lydia. The card has no picture yet.
+gzipped) and loads only on /lydia. **The card plays it in place** (`media: { embed: "/lydia" }`):
+`mediaRatio` gives a same-site embed the square, and the app has a compact layout for frames under
+700px tall (smaller pad, icon-only presets, the open voice replaces the pad). **The browser
+extension** is `extensions/lydia` (Manifest V3, only the `sidePanel` permission): the toolbar button
+opens a side panel whose page is a frame of `https://mateolarreaferro.com/lydia?panel=1`, because
+Csound loads its audio worklet from a blob URL, which extension pages do not allow. It plays while
+the panel is open and needs a connection. Browsers without a side panel get a small window. The
+sync zips it to `public/lydia/lydia-extension.zip`, and the page links to it (the puzzle piece, top
+right; hidden with `?panel`). The Chrome Web Store needs Mateo's developer account.
 
 **Demo clips.** The three hosted projects' cards play a recording of the
 project in use (`public/projects/theo-demo.mp4`, `headwave-demo.mp4`,
