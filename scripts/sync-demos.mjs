@@ -163,12 +163,12 @@ function eyeLab() {
   console.log("sync-demos: public/eyelab now matches hosted/Eye-Lab/web");
 }
 
-// Lydia: a Vite app that runs entirely in the browser (Csound 7 as WebAssembly).
-// Built with --base=/lydia/ into its own folder, so the project's own dist/ is left alone.
-function lydia() {
-  const repo = path.join(root, "hosted", "Lydia");
+// MaLa: a Vite app that runs entirely in the browser (Csound 7 as WebAssembly).
+// Built with --base=/mala/ into its own folder, so the project's own dist/ is left alone.
+function mala() {
+  const repo = path.join(root, "hosted", "MaLa");
   if (!existsSync(path.join(repo, "package.json"))) {
-    console.error(`sync-demos: nothing at ${repo}. Put the Lydia project (or a link to it) in hosted/ first.`);
+    console.error(`sync-demos: nothing at ${repo}. Put the MaLa project (or a link to it) in hosted/ first.`);
     process.exit(1);
   }
   if (!existsSync(path.join(repo, "node_modules"))) {
@@ -176,26 +176,26 @@ function lydia() {
   }
   execFileSync("npx", ["tsc", "--noEmit"], { cwd: repo, stdio: "inherit" });
   // VITE_EXTENSION_URL puts the "download the extension" link on the page.
-  execFileSync("npx", ["vite", "build", "--base=/lydia/", "--outDir=dist-site"], {
+  execFileSync("npx", ["vite", "build", "--base=/mala/", "--outDir=dist-site"], {
     cwd: repo,
     stdio: "inherit",
-    env: { ...process.env, VITE_EXTENSION_URL: "/lydia/lydia-extension.zip" },
+    env: { ...process.env, VITE_EXTENSION_URL: "/mala/mala-extension.zip" },
   });
 
-  const site = path.join(root, "public", "lydia");
+  const site = path.join(root, "public", "mala");
   rmSync(site, { recursive: true, force: true });
   cpSync(path.join(repo, "dist-site"), site, { recursive: true, filter: junk });
-  // The browser extension (extensions/lydia, owned by this repo) is served zipped beside the page.
-  execFileSync("zip", ["-r", "-q", path.join(site, "lydia-extension.zip"), ".", "-x", ".DS_Store"], {
-    cwd: path.join(root, "extensions", "lydia"),
+  // The browser extension (extensions/mala, owned by this repo) is served zipped beside the page.
+  execFileSync("zip", ["-r", "-q", path.join(site, "mala-extension.zip"), ".", "-x", ".DS_Store"], {
+    cwd: path.join(root, "extensions", "mala"),
     stdio: "inherit",
   });
-  console.log("sync-demos: public/lydia now matches hosted/Lydia");
+  console.log("sync-demos: public/mala now matches hosted/MaLa");
 }
 
 // `npm run sync:demos -- eyelab` syncs just one project; no argument syncs them all.
 const only = process.argv[2];
-const all = { theo, headwave, "sticky-notes": stickyNotes, eyelab: eyeLab, lydia };
+const all = { theo, headwave, "sticky-notes": stickyNotes, eyelab: eyeLab, mala };
 if (only && !all[only]) {
   console.error(`sync-demos: unknown project "${only}". Known: ${Object.keys(all).join(", ")}`);
   process.exit(1);

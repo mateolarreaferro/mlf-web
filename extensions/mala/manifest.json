@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Lydia",
+  "name": "MaLa",
   "version": "1.0.0",
   "description": "Ambient music that does not repeat, in a panel beside any page. By Mateo Larrea Ferro.",
   "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
-  "action": { "default_title": "Lydia" },
+  "action": { "default_title": "MaLa" },
   "permissions": ["sidePanel"],
   "side_panel": { "default_path": "panel.html" },
   "background": { "service_worker": "background.js" }

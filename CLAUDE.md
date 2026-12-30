@@ -361,7 +361,7 @@ a page ducks the scene. Its underwater appearance is always dark. Course policy 
 disclosing AI use, so keep the disclosure lines in the README and the weekly
 pages truthful when you change things.
 
-## Hosted projects (/theo, /headwave, /sticky-notes, /eyelab, /lydia)
+## Hosted projects (/theo, /headwave, /sticky-notes, /eyelab, /mala)
 
 Some projects run on the site itself: the card's "interactive demo" pill
 (`demo:` in the frontmatter) opens the real app in a new tab. Same shape as
@@ -533,23 +533,23 @@ this site: no route, no budget, no `unlock.js`. Iris calls the Eye Lab server (e
 with each visitor's own Claude key, and Whole screen talks to a macOS helper on 127.0.0.1. The
 Eye-Lab repo's CLAUDE.md covers the rest.
 
-Lydia is the fifth (`/lydia`, `content/projects/lydia.md`, 2026-12-30): an ambient chord
+MaLa is the fifth (`/mala`, `content/projects/mala.md`, 2026-12-30): an ambient chord
 generator, a Vite app that runs entirely in the browser with Csound 7 as WebAssembly. Built with
-`--base=/lydia/` by `npm run sync:demos -- lydia`. Like Eye Lab it needs nothing from this site: no
-route, no budget, no `unlock.js`, no key. Its source is not a GitHub repository yet: `hosted/Lydia`
+`--base=/mala/` by `npm run sync:demos -- mala`. Like Eye Lab it needs nothing from this site: no
+route, no budget, no `unlock.js`, no key. Its source is not a GitHub repository yet: `hosted/MaLa`
 is a link to the project folder on Mateo's Mac (`~/Desktop/experiment`), so the sync only works
 there until the project gets a repository to clone. Its Csound chunk is about 4.9 MB (3.5 MB
-gzipped) and loads only on /lydia. **The card plays it in place** (`media: { embed: "/lydia" }`):
+gzipped) and loads only on /mala. **The card plays it in place** (`media: { embed: "/mala" }`):
 `mediaRatio` gives a same-site embed the square, `mediaIsSeamless` drops the card's `bg-soft` box
 for it, and the framed page makes itself see-through and reads `--ink`, `--paper` and `--faint`
-from this page (`hostTheme.ts` in the Lydia project), following the mood, so it sits on the page
+from this page (`hostTheme.ts` in the MaLa project), following the mood, so it sits on the page
 with no edge. Also, the app has a compact layout for frames under
 700px tall (smaller pad, icon-only presets, the open voice replaces the pad). **The browser
-extension** is `extensions/lydia` (Manifest V3, only the `sidePanel` permission): the toolbar button
-opens a side panel whose page is a frame of `https://mateolarreaferro.com/lydia?panel=1`, because
+extension** is `extensions/mala` (Manifest V3, only the `sidePanel` permission): the toolbar button
+opens a side panel whose page is a frame of `https://mateolarreaferro.com/mala?panel=1`, because
 Csound loads its audio worklet from a blob URL, which extension pages do not allow. It plays while
 the panel is open and needs a connection. Browsers without a side panel get a small window. The
-sync zips it to `public/lydia/lydia-extension.zip`, and the page links to it (the puzzle piece, top
+sync zips it to `public/mala/mala-extension.zip`, and the page links to it (the puzzle piece, top
 right; hidden with `?panel`). The Chrome Web Store needs Mateo's developer account.
 
 **Demo clips.** The three hosted projects' cards play a recording of the
