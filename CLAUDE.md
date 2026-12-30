@@ -361,7 +361,7 @@ a page ducks the scene. Its underwater appearance is always dark. Course policy 
 disclosing AI use, so keep the disclosure lines in the README and the weekly
 pages truthful when you change things.
 
-## Hosted projects (/theo, /headwave, /sticky-notes, /eyelab)
+## Hosted projects (/theo, /headwave, /sticky-notes, /eyelab, /lydia)
 
 Some projects run on the site itself: the card's "interactive demo" pill
 (`demo:` in the frontmatter) opens the real app in a new tab. Same shape as
@@ -532,6 +532,14 @@ a Vite app that runs entirely in the browser, built with `--base=/eyelab/` by
 this site: no route, no budget, no `unlock.js`. Iris calls the Eye Lab server (eye-lab-iris.vercel.app)
 with each visitor's own Claude key, and Whole screen talks to a macOS helper on 127.0.0.1. The
 Eye-Lab repo's CLAUDE.md covers the rest.
+
+Lydia is the fifth (`/lydia`, `content/projects/lydia.md`, 2026-12-30): an ambient chord
+generator, a Vite app that runs entirely in the browser with Csound 7 as WebAssembly. Built with
+`--base=/lydia/` by `npm run sync:demos -- lydia`. Like Eye Lab it needs nothing from this site: no
+route, no budget, no `unlock.js`, no key. Its source is not a GitHub repository yet: `hosted/Lydia`
+is a link to the project folder on Mateo's Mac (`~/Desktop/experiment`), so the sync only works
+there until the project gets a repository to clone. Its Csound chunk is about 4.9 MB (3.5 MB
+gzipped) and loads only on /lydia. The card has no picture yet.
 
 **Demo clips.** The three hosted projects' cards play a recording of the
 project in use (`public/projects/theo-demo.mp4`, `headwave-demo.mp4`,

@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     not a folder's index, so name it. The page sets its own <base>, which is
     what lets its relative URLs work without a trailing slash.
 
-    /theo, /headwave, /sticky-notes and /eyelab are hosted projects, copied into public/ by
+    /theo, /headwave, /sticky-notes, /eyelab and /lydia are hosted projects, copied into public/ by
     `npm run sync:demos` with their asset URLs already rooted at /<slug>/.
   */
   // The REML talk was built at /reml-presentation and moved to /reml on
@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
       { source: "/headwave", destination: "/headwave/index.html" },
       { source: "/sticky-notes", destination: "/sticky-notes/index.html" },
       { source: "/eyelab", destination: "/eyelab/index.html" },
+      { source: "/lydia", destination: "/lydia/index.html" },
     ];
   },
 };

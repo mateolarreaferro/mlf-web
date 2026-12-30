@@ -163,9 +163,29 @@ function eyeLab() {
   console.log("sync-demos: public/eyelab now matches hosted/Eye-Lab/web");
 }
 
+// Lydia: a Vite app that runs entirely in the browser (Csound 7 as WebAssembly).
+// Built with --base=/lydia/ into its own folder, so the project's own dist/ is left alone.
+function lydia() {
+  const repo = path.join(root, "hosted", "Lydia");
+  if (!existsSync(path.join(repo, "package.json"))) {
+    console.error(`sync-demos: nothing at ${repo}. Put the Lydia project (or a link to it) in hosted/ first.`);
+    process.exit(1);
+  }
+  if (!existsSync(path.join(repo, "node_modules"))) {
+    execFileSync("npm", ["ci"], { cwd: repo, stdio: "inherit" });
+  }
+  execFileSync("npx", ["tsc", "--noEmit"], { cwd: repo, stdio: "inherit" });
+  execFileSync("npx", ["vite", "build", "--base=/lydia/", "--outDir=dist-site"], { cwd: repo, stdio: "inherit" });
+
+  const site = path.join(root, "public", "lydia");
+  rmSync(site, { recursive: true, force: true });
+  cpSync(path.join(repo, "dist-site"), site, { recursive: true, filter: junk });
+  console.log("sync-demos: public/lydia now matches hosted/Lydia");
+}
+
 // `npm run sync:demos -- eyelab` syncs just one project; no argument syncs them all.
 const only = process.argv[2];
-const all = { theo, headwave, "sticky-notes": stickyNotes, eyelab: eyeLab };
+const all = { theo, headwave, "sticky-notes": stickyNotes, eyelab: eyeLab, lydia };
 if (only && !all[only]) {
   console.error(`sync-demos: unknown project "${only}". Known: ${Object.keys(all).join(", ")}`);
   process.exit(1);
