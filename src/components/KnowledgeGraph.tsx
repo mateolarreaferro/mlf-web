@@ -6,7 +6,7 @@ import type { Project } from "@/lib/projects";
 import { sfxHover, sfxPress } from "@/lib/sfx";
 import { FADE_MS, subscribe as onMoodChange } from "@/lib/mood";
 import { ATMOSPHERE_EVENT } from "./WeatherAtmosphere";
-import ProjectMedia, { mediaRatio } from "./ProjectMedia";
+import ProjectMedia, { mediaIsSeamless, mediaRatio } from "./ProjectMedia";
 import MateoChat from "./MateoChat";
 
 /*
@@ -848,7 +848,7 @@ export default function KnowledgeGraph({
                  capped at 70% of the box — at full bleed the card swallowed
                  the viewport and read as a billboard — and width at 90% of
                  the column, which is what a wide, short image hits first. */
-              className="absolute inset-0 m-auto overflow-hidden rounded-3xl bg-soft"
+              className={`absolute inset-0 m-auto overflow-hidden rounded-3xl ${mediaIsSeamless(selected.media) ? "" : "bg-soft"}`}
               style={{
                 aspectRatio: cardRatio,
                 width: `min(90%, calc(var(--graph-h) * 0.7 * ${cardRatio}))`,

@@ -35,6 +35,14 @@ export function mediaRatio(items: MediaItem[]): number {
   return item && item.type !== "sketch" && item.type !== "image" ? 16 / 9 : 1;
 }
 
+/** A page of this site shown in the card: it takes the page's own colours, so the card has no box. */
+const isOwnPage = (item?: MediaItem) => item?.type === "embed" && item.src.startsWith("/");
+
+/** True when the media should sit straight on the page, with no backing colour behind it. */
+export function mediaIsSeamless(items: MediaItem[]): boolean {
+  return isOwnPage(items[0]);
+}
+
 const sketches: Record<string, React.ComponentType> = {
   lorenz: LorenzThumb,
   gallery: SketchGallery,
@@ -79,7 +87,7 @@ function Slide({ item, alt }: { item: MediaItem; alt: string }) {
       loading="lazy"
       allow="autoplay; fullscreen; picture-in-picture; xr-spatial-tracking"
       allowFullScreen
-      className="size-full border-0 bg-ink"
+      className={isOwnPage(item) ? "size-full border-0" : "size-full border-0 bg-ink"}
     />
   );
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import type { Project } from "@/lib/projects";
-import ProjectMedia, { mediaRatio } from "./ProjectMedia";
+import ProjectMedia, { mediaIsSeamless, mediaRatio } from "./ProjectMedia";
 import ProjectPanel from "./ProjectPanel";
 import { useTempo } from "./motion";
 
@@ -73,7 +73,7 @@ export default function ProjectSheet({
       <div className="mx-auto max-w-2xl px-6 pb-[max(3rem,env(safe-area-inset-bottom))] pt-2 sm:px-10">
         {/* full width, unless that would make a tall picture fill the screen */}
         <div
-          className="relative mx-auto overflow-hidden rounded-3xl bg-soft"
+          className={`relative mx-auto overflow-hidden rounded-3xl ${mediaIsSeamless(project.media) ? "" : "bg-soft"}`}
           style={{
             aspectRatio: mediaRatio(project.media),
             width: `min(100%, calc(60dvh * ${mediaRatio(project.media)}))`,

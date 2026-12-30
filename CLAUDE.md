@@ -540,7 +540,10 @@ route, no budget, no `unlock.js`, no key. Its source is not a GitHub repository 
 is a link to the project folder on Mateo's Mac (`~/Desktop/experiment`), so the sync only works
 there until the project gets a repository to clone. Its Csound chunk is about 4.9 MB (3.5 MB
 gzipped) and loads only on /lydia. **The card plays it in place** (`media: { embed: "/lydia" }`):
-`mediaRatio` gives a same-site embed the square, and the app has a compact layout for frames under
+`mediaRatio` gives a same-site embed the square, `mediaIsSeamless` drops the card's `bg-soft` box
+for it, and the framed page makes itself see-through and reads `--ink`, `--paper` and `--faint`
+from this page (`hostTheme.ts` in the Lydia project), following the mood, so it sits on the page
+with no edge. Also, the app has a compact layout for frames under
 700px tall (smaller pad, icon-only presets, the open voice replaces the pad). **The browser
 extension** is `extensions/lydia` (Manifest V3, only the `sidePanel` permission): the toolbar button
 opens a side panel whose page is a frame of `https://mateolarreaferro.com/lydia?panel=1`, because
